@@ -29,9 +29,16 @@ body {
 }
 
 .navbar .logo img {
-    height: 150px;
-    width: 150px;
+    margin-left: -40px;
+    height: 88px;
+    width: 125px;
     
+}
+
+.navbar .Textlogo {
+    margin-right: 30px;
+    height: 100px;
+    width: 200px;
 }
 
 .nav-links {
@@ -60,7 +67,7 @@ body {
 
 
 .hero {
-    
+    position: relative; 
     text-align: center;
     padding: 3rem;
     background: #f9f9f9;
@@ -69,18 +76,39 @@ body {
     background-size: cover;
     background-position: center 35%;
     background-repeat: no-repeat;
+    overflow: hidden; 
+    margin-bottom: 4rem;
 
 }
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.55); 
+    border-radius: 10px;
+    z-index: 1;
+}
+
+.hero h1,
+.hero p {
+    position: relative;
+    z-index: 2;
+    color: #fff !important; 
+    text-shadow: 0 2px 8px rgba(0,0,0,0.7); 
+    /* margin-bottom: 4rem; */
+}
+
 .hero h1 {
     font-size: 2.5rem;
-    color: #000000f5;
+    color: #fffffff5;
 }
 .hero p {
     font-size: 1.2rem;
     margin-top: 0.5rem;
 }
 .products {
-    display: grid;
+    display: grid;  
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 1.5rem;
     margin-top: 2rem;
@@ -101,7 +129,8 @@ body {
 
 <nav class="navbar">
     <div class="logo">
-        <img src="{{ asset('images/3.png') }}" alt="AgriNest Logo" height="50">
+        <img src="{{ asset('images/1.png') }}" alt="AgriNest Logo">
+        <img src="{{ asset('images/6.png') }}" alt="AgriNest Logo" class="Textlogo">
     </div>
     <ul class="nav-links">
         <li><a href="{{ path('app_homepage') }}">Home</a></li>
